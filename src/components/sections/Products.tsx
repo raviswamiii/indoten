@@ -18,15 +18,15 @@ export function Products() {
       <div className="product-grid">
         {products.items.map((item, i) => (
           <a className="product-card" key={item.name} href={contactLink.href}>
-            <div
-              className="product-photo"
-              style={{
-                backgroundImage: `url(${products.image})`,
-                backgroundPosition: item.imagePosition,
-              }}
-              role="img"
-              aria-label={`${item.name} in rustic bowls`}
-            >
+            <div className="product-photo">
+              <img
+                src={item.image}
+                alt={item.imageAlt}
+                width={720}
+                height={720}
+                loading="lazy"
+                decoding="async"
+              />
               <span>
                 {String(i + 1).padStart(2, "0")} / {products.collectionLabel}
               </span>

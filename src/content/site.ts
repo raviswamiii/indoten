@@ -10,15 +10,30 @@ import { Globe2, Leaf, PackageCheck, Sprout } from "lucide-react";
 
 import { brand, legalName } from "./brand";
 import { currency } from "./currency";
-import heroImage from "@/assets/indoten-hero.jpg";
-import productsImage from "@/assets/indoten-products.jpg";
+import hero960 from "@/assets/hero-960.webp";
+import hero1792 from "@/assets/hero-1792.webp";
+import herbsImage from "@/assets/product-herbs.webp";
+import seasoningsImage from "@/assets/product-seasonings.webp";
+import spicesImage from "@/assets/product-spices.webp";
 
 /* ---------- Company details (used across the whole site) ---------- */
-const address = ["2-45-8 Akabane, Kita-ku", "Tokyo, Japan"];
+const location = {
+  street: "2-45-8 Akabane",
+  district: "Kita-ku",
+  city: "Tokyo",
+  country: "Japan",
+  countryCode: "JP",
+};
+const address = [
+  `${location.street}, ${location.district}`,
+  `${location.city}, ${location.country}`,
+];
 
 export const company = {
   name: legalName,
   director: "Swami Uma Shanker",
+  founded: "2026-01", // year-month, used by search engines
+  location,
   address,
   mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address.join(", "))}`,
   brand: {
@@ -45,6 +60,10 @@ export const contactLink = { label: "Let’s connect", href: `#${sectionIds.cont
 
 /* ---------- Search engine and social sharing ---------- */
 export const seo = {
+  // Your live website address, without a trailing slash, e.g. "https://www.example.com".
+  // Needed for the canonical link, share previews and search-engine business details.
+  siteUrl: "",
+  shareImage: "/og-image.jpg", // 1200x630 image in /public, shown when the link is shared
   // Fallback description for any page that doesn't set its own.
   siteDescription:
     "International spices, herbs, and seasonings. Wholesale distribution across Japan.",
@@ -58,7 +77,8 @@ export const seo = {
 
 /* ---------- Hero (top of the page) ---------- */
 export const hero = {
-  image: heroImage,
+  image: hero1792,
+  imageSrcSet: `${hero960} 960w, ${hero1792} 1792w`,
   imageAlt: "Bowls of turmeric, paprika and cumin with whole spices on a dark wooden table",
   title: "Bringing the world’s\nflavors *to Japan.*",
   text: "Exceptional spices, herbs, and seasonings.\nSourced globally. Delivered with care.",
@@ -94,26 +114,27 @@ export const stats = [
 export const products = {
   title: "Small ingredients.\n*Extraordinary possibilities.*",
   text: "From everyday essentials to distinctive flavors,\ndiscover the heart of our wholesale offering.",
-  image: productsImage,
   collectionLabel: `${brand.name.toUpperCase()} COLLECTION`,
-  // imagePosition picks which part of the product image each card shows.
   items: [
     {
       name: "Spices",
       description:
         "Rich aromas. Vibrant colors. The essential ingredients that bring every dish to life.",
-      imagePosition: "left",
+      image: spicesImage,
+      imageAlt: "Turmeric and paprika in a clay bowl with cinnamon sticks and star anise",
     },
     {
       name: "Herbs",
       description:
         "Naturally fragrant herbs, sourced from international markets for distinctive flavor.",
-      imagePosition: "center",
+      image: herbsImage,
+      imageAlt: "Dried herbs and bay leaves in a stoneware bowl with fresh rosemary and oregano",
     },
     {
       name: "Seasonings",
       description: "A world of flavor in every blend, made for the diverse needs of your business.",
-      imagePosition: "right",
+      image: seasoningsImage,
+      imageAlt: "Mixed peppercorns and chili flakes in a dark bowl with a wooden scoop",
     },
   ],
   footnote: {

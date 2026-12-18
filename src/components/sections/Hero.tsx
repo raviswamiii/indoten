@@ -6,7 +6,16 @@ import { hero } from "@/content/site";
 export function Hero() {
   return (
     <section className="hero">
-      <img src={hero.image} alt={hero.imageAlt} fetchPriority="high" className="hero-image" />
+      <img
+        src={hero.image}
+        srcSet={hero.imageSrcSet}
+        sizes="100vw"
+        alt={hero.imageAlt}
+        width={1792}
+        height={1008}
+        fetchPriority="high"
+        className="hero-image"
+      />
       <div className="hero-shade" />
 
       <div className="hero-content">

@@ -9,19 +9,10 @@ import { Products } from "@/components/sections/Products";
 import { Stats } from "@/components/sections/Stats";
 import { TrustStrip } from "@/components/sections/TrustStrip";
 import { WhyUs } from "@/components/sections/WhyUs";
-import { seo } from "@/content/site";
+import { homeHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: seo.title },
-      { name: "description", content: seo.description },
-      { property: "og:title", content: seo.shareTitle },
-      { property: "og:description", content: seo.shareDescription },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: homeHead,
   component: HomePage,
 });
 
