@@ -379,11 +379,16 @@ h1 { font-size: clamp(48px, 7vw, 100px); line-height: .98; letter-spacing: -0.02
   .mobile-nav[data-open="true"] a:nth-child(2) { transition-delay: .04s; }
   .mobile-nav[data-open="true"] a:nth-child(3) { transition-delay: .08s; }
   .mobile-nav[data-open="true"] a:nth-child(4) { transition-delay: .12s; }
+  /* Phone hero: photo shows at the top, text sits at the bottom over a dark fade. */
   .hero { min-height: calc(100svh - var(--header-h)); }
-  .hero-content { padding-block: 48px 104px; }
-  .hero-image { object-position: 63% center; }
-  .hero-shade { background: linear-gradient(0deg, oklch(0.16 0.02 50 / .78), oklch(0.16 0.02 50 / .5)); }
-  .hero-content > p { font-size: 17px; }
+  .hero-content { justify-content: flex-end; align-items: stretch; padding-block: 40px 96px; }
+  .hero-image { object-position: 66% center; }
+  .hero-shade { background: linear-gradient(180deg, oklch(0.16 0.02 50 / .1) 0%, oklch(0.16 0.02 50 / .55) 38%, oklch(0.16 0.02 50 / .92) 72%); }
+  .hero h1 { font-size: clamp(42px, 11.5vw, 52px); line-height: 1.02; margin-bottom: 20px; }
+  .hero h1 br, .hero-content > p br { display: none; } /* let the browser balance the lines */
+  .hero-content > p { max-width: 32ch; margin-bottom: 28px; font-size: 16px; }
+  .hero-content .button { justify-content: space-between; }
+  .hero-note { margin-top: 24px; letter-spacing: .14em; }
   .hero-bottom > span { display: none; }
   .hero-bottom { justify-content: flex-end; }
   .trust-strip { flex-direction: column; align-items: flex-start; gap: 14px; }
