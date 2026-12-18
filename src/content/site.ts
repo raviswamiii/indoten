@@ -8,6 +8,8 @@
  */
 import { Globe2, Leaf, PackageCheck, Sprout } from "lucide-react";
 
+import { brand, legalName } from "./brand";
+import { currency } from "./currency";
 import heroImage from "@/assets/indoten-hero.jpg";
 import productsImage from "@/assets/indoten-products.jpg";
 
@@ -15,25 +17,28 @@ import productsImage from "@/assets/indoten-products.jpg";
 const address = ["2-45-8 Akabane, Kita-ku", "Tokyo, Japan"];
 
 export const company = {
-  name: "Indoten Co. Ltd.",
+  name: legalName,
   director: "Swami Uma Shanker",
   address,
   mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address.join(", "))}`,
-  brand: { name: "INDOTEN", tagline: "CO. LTD. · TOKYO, JAPAN" },
+  brand: {
+    name: brand.name.toUpperCase(),
+    tagline: `${brand.legalSuffix.toUpperCase()} · TOKYO, JAPAN`,
+  },
 };
 
 /* ---------- Page sections and navigation ---------- */
 export const sectionIds = {
   about: "about",
   products: "products",
-  why: "why-indoten",
+  why: "why-us",
   contact: "contact",
 };
 
 export const navLinks = [
   { label: "Our story", href: `#${sectionIds.about}` },
   { label: "Our products", href: `#${sectionIds.products}` },
-  { label: "Why Indoten", href: `#${sectionIds.why}` },
+  { label: `Why ${brand.name}`, href: `#${sectionIds.why}` },
 ];
 
 export const contactLink = { label: "Let’s connect", href: `#${sectionIds.contact}` };
@@ -44,10 +49,9 @@ export const seo = {
   siteDescription:
     "International spices, herbs, and seasonings. Wholesale distribution across Japan.",
   // Home page:
-  title: "Indoten Co. Ltd. | Bringing the world's flavors to Japan",
-  description:
-    "Tokyo-based importer and wholesale distributor of spices, herbs, and seasonings. Discover Indoten Co. Ltd., serving wholesale customers across Japan.",
-  shareTitle: "Indoten Co. Ltd. | Global flavors. Local trust.",
+  title: `${legalName} | Bringing the world's flavors to Japan`,
+  description: `Tokyo-based importer and wholesale distributor of spices, herbs, and seasonings. Discover ${legalName}, serving wholesale customers across Japan.`,
+  shareTitle: `${legalName} | Global flavors. Local trust.`,
   shareDescription:
     "International spices, herbs, and seasonings for wholesale customers across Japan.",
 };
@@ -61,7 +65,7 @@ export const hero = {
   button: { label: "Explore our products", href: `#${sectionIds.products}` },
   note: "YOUR WHOLESALE PARTNER IN JAPAN",
   bottomText: "ROOTED IN EXPERIENCE. DRIVEN BY FLAVOR.",
-  bottomLink: { label: "Discover Indoten", href: `#${sectionIds.about}` },
+  bottomLink: { label: `Discover ${brand.name}`, href: `#${sectionIds.about}` },
 };
 
 export const trustPoints = [
@@ -74,7 +78,7 @@ export const trustPoints = [
 export const about = {
   title: "Global flavors.\n*Lasting relationships.*",
   paragraphs: [
-    "Based in Tokyo, Indoten Co. Ltd. connects international markets with wholesale customers across Japan through a diverse range of spices, herbs, and seasonings.",
+    `Based in Tokyo, ${legalName} connects international markets with wholesale customers across Japan through a diverse range of spices, herbs, and seasonings.`,
     "Established in January 2026, our company is built on management experience across various companies. That foundation brings deep market understanding, effective marketing, and trusted customer relationships to everything we do.",
   ],
   link: { label: "Grow with us", href: `#${sectionIds.contact}` },
@@ -82,7 +86,7 @@ export const about = {
 
 export const stats = [
   { value: "2026", suffix: " / JANUARY", label: "The beginning of our journey" },
-  { value: "800K", suffix: "+ USD", label: "Sales in our first eight months" },
+  { value: "800K", suffix: `+ ${currency}`, label: "Sales in our first eight months" },
   { value: "Japan", suffix: "-WIDE", label: "Focused on wholesale customers" },
 ];
 
@@ -91,7 +95,7 @@ export const products = {
   title: "Small ingredients.\n*Extraordinary possibilities.*",
   text: "From everyday essentials to distinctive flavors,\ndiscover the heart of our wholesale offering.",
   image: productsImage,
-  collectionLabel: "INDOTEN COLLECTION",
+  collectionLabel: `${brand.name.toUpperCase()} COLLECTION`,
   // imagePosition picks which part of the product image each card shows.
   items: [
     {
@@ -118,7 +122,7 @@ export const products = {
   },
 };
 
-/* ---------- Why Indoten ---------- */
+/* ---------- Why us ---------- */
 export const why = {
   title: "More than a supplier.\n*A partner in your growth.*",
   text: "We combine international sourcing with local market understanding to help your business move forward.",
@@ -156,7 +160,7 @@ export const footer = {
   about:
     "Bringing spices, herbs, and seasonings from international markets to wholesale customers across Japan.",
   origin: "Sourced globally. Rooted in Tokyo.",
-  navTitle: "Explore Indoten",
+  navTitle: `Explore ${brand.name}`,
   locationTitle: "Find us in Tokyo",
   mapLinkLabel: "View on Google Maps",
   directorLabel: "Managing director",

@@ -8,7 +8,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Products } from "@/components/sections/Products";
 import { Stats } from "@/components/sections/Stats";
 import { TrustStrip } from "@/components/sections/TrustStrip";
-import { WhyIndoten } from "@/components/sections/WhyIndoten";
+import { WhyUs } from "@/components/sections/WhyUs";
 import { seo } from "@/content/site";
 
 export const Route = createFileRoute("/")({
@@ -35,7 +35,7 @@ function HomePage() {
         <About />
         <Stats />
         <Products />
-        <WhyIndoten />
+        <WhyUs />
         <Contact />
       </main>
       <Footer />

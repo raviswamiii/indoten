@@ -1,7 +1,7 @@
 import { RichText } from "@/components/common/RichText";
 import { sectionIds, why } from "@/content/site";
 
-export function WhyIndoten() {
+export function WhyUs() {
   return (
     <section id={sectionIds.why} className="why-section">
       <div className="section why-inner">
