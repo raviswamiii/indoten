@@ -397,7 +397,7 @@ h1 { font-size: clamp(48px, 7vw, 100px); line-height: .98; letter-spacing: -0.02
   .trust-strip span { flex-direction: column; justify-content: flex-start; gap: 8px; padding: 0 8px; text-align: center; font-size: 13px; line-height: 1.35; }
   .trust-strip span:not(:first-child) { border-left: 1px solid var(--border); }
   .stats { grid-template-columns: 1fr; }
-  .stats > div { padding-block: 24px; }
+  .stats > div { padding-block: 24px; text-align: center; }
   .stats > div + div { padding-left: 0; }
   .stats > div + div::before { display: none; }
   .product-grid { grid-template-columns: 1fr; gap: 44px; }
