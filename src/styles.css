@@ -168,11 +168,7 @@
   --accent: oklch(0.66 0.102 63);
   --hero-ink: oklch(0.19 0.023 53);
   --hero-gold: oklch(0.83 0.066 72);
-  /* Spice tones: the band at the top of the header */
-  --turmeric: oklch(0.76 0.14 78);
-  --paprika: oklch(0.56 0.16 38);
-  --herb: oklch(0.58 0.07 128);
-  --pepper: oklch(0.33 0.03 50);
+  --turmeric: oklch(0.76 0.14 78); /* text selection and hero dot */
   --font-body: 'DM Sans', sans-serif;
   --font-display: 'Cormorant Garamond', Georgia, serif;
   /* Layout: every band shares the same content edge */
@@ -208,13 +204,8 @@ h2 em { color: var(--primary); }
 .site-header {
   position: sticky; top: 0; z-index: 20; height: var(--header-h); padding-inline: var(--edge);
   display: flex; justify-content: space-between; align-items: center; gap: 32px;
-  background: color-mix(in oklch, var(--background), transparent 6%);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid color-mix(in oklch, var(--border), transparent 35%);
-}
-.site-header::before {
-  content: ""; position: absolute; inset: 0 0 auto; height: 3px;
-  background: linear-gradient(90deg, var(--turmeric) 0 25%, var(--paprika) 25% 50%, var(--herb) 50% 75%, var(--pepper) 75%);
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
 }
 .brand { display: inline-flex; align-items: center; gap: 12px; }
 .brand > svg { width: 34px; height: 40px; color: var(--primary); }
