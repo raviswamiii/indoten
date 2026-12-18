@@ -16,7 +16,7 @@ export function Products() {
       </div>
 
       <div className="product-grid">
-        {products.items.map((item, i) => (
+        {products.items.map((item) => (
           <a className="product-card" key={item.name} href={contactLink.href}>
             <div className="product-photo">
               <img
@@ -27,9 +27,6 @@ export function Products() {
                 loading="lazy"
                 decoding="async"
               />
-              <span>
-                {String(i + 1).padStart(2, "0")} / {products.collectionLabel}
-              </span>
             </div>
             <div className="product-title">
               <h3>{item.name}</h3>

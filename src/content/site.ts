@@ -114,7 +114,6 @@ export const stats = [
 export const products = {
   title: "Small ingredients.\n*Extraordinary possibilities.*",
   text: "From everyday essentials to distinctive flavors,\ndiscover the heart of our wholesale offering.",
-  collectionLabel: `${brand.name.toUpperCase()} COLLECTION`,
   items: [
     {
       name: "Spices",
