@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Globe2 } from "lucide-react";
+import { ArrowUpRight, Globe2 } from "lucide-react";
 
 import { Brand } from "@/components/common/Brand";
 import { RichText } from "@/components/common/RichText";
@@ -12,9 +12,6 @@ export function Footer() {
           <p>
             <RichText text={footer.slogan} />
           </p>
-          <a className="footer-connect" href={contactLink.href}>
-            {footer.ctaLabel} <ArrowUpRight size={22} aria-hidden="true" />
-          </a>
         </div>
 
         <div className="footer-grid">
@@ -52,10 +49,6 @@ export function Footer() {
 
         <div className="footer-bottom">
           <span>{footer.copyright}</span>
-          <span>{footer.closingLine}</span>
-          <a href="#top">
-            {footer.backToTop} <ArrowRight size={16} aria-hidden="true" />
-          </a>
         </div>
       </div>
     </footer>

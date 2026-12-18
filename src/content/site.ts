@@ -136,10 +136,6 @@ export const products = {
       imageAlt: "Mixed peppercorns and chili flakes in a dark bowl with a wooden scoop",
     },
   ],
-  footnote: {
-    text: "Sourced internationally. Supplied wholesale.",
-    highlight: "For your business.",
-  },
 };
 
 /* ---------- Why us ---------- */
@@ -176,7 +172,6 @@ export const contact = {
 /* ---------- Footer ---------- */
 export const footer = {
   slogan: "Global flavors.\n*Local trust.*",
-  ctaLabel: "Let’s grow together",
   about:
     "Bringing spices, herbs, and seasonings from international markets to wholesale customers across Japan.",
   origin: "Sourced globally. Rooted in Tokyo.",
@@ -185,6 +180,4 @@ export const footer = {
   mapLinkLabel: "View on Google Maps",
   directorLabel: "Managing director",
   copyright: `© 2026 ${company.name} All rights reserved.`,
-  closingLine: "International ingredients. Lasting relationships.",
-  backToTop: "Back to top",
 };

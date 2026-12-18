@@ -36,10 +36,6 @@ export function Products() {
           </a>
         ))}
       </div>
-
-      <p className="product-footnote">
-        {products.footnote.text} <span>{products.footnote.highlight}</span>
-      </p>
     </section>
   );
 }
