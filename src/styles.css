@@ -225,7 +225,7 @@ h2 em { color: var(--primary); }
 .button:hover { background: color-mix(in oklch, var(--primary), var(--foreground) 20%); }
 .button:hover svg, .text-link:hover svg, .product-card:hover .product-title svg { transform: translate(3px, -3px); }
 .header-contact { padding: 12px 20px; font-size: 14px; }
-.menu-toggle { display: none; }
+.menu-toggle, .mobile-nav { display: none; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -365,7 +365,20 @@ h1 { font-size: clamp(48px, 7vw, 100px); line-height: .98; letter-spacing: -0.02
   .brand > svg { width: 28px; height: 34px; }
   .desktop-nav, .header-contact { display: none; }
   .menu-toggle { display: block; padding: 8px; border: 0; background: transparent; color: var(--foreground); }
-  .mobile-nav { position: absolute; top: 100%; left: 0; right: 0; display: flex; flex-direction: column; gap: 20px; padding: 24px var(--edge) 28px; background: var(--background); border-bottom: 1px solid var(--border); box-shadow: 0 16px 32px oklch(0.2 0.02 50 / .08); font-size: 17px; }
+  .mobile-nav {
+    position: absolute; top: 100%; left: 0; right: 0; display: flex; flex-direction: column; gap: 20px;
+    padding: 24px var(--edge) 28px; background: var(--background); border-bottom: 1px solid var(--border);
+    box-shadow: 0 16px 32px oklch(0.2 0.02 50 / .08); font-size: 17px;
+    /* Closed: hidden above, out of reach for clicks, keyboard and screen readers. */
+    opacity: 0; visibility: hidden; transform: translateY(-12px);
+    transition: opacity .3s var(--ease), transform .35s var(--ease), visibility 0s linear .35s;
+  }
+  .mobile-nav[data-open="true"] { opacity: 1; visibility: visible; transform: none; transition: opacity .3s var(--ease), transform .35s var(--ease), visibility 0s; }
+  .mobile-nav a { opacity: 0; transform: translateY(-6px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+  .mobile-nav[data-open="true"] a { opacity: 1; transform: none; }
+  .mobile-nav[data-open="true"] a:nth-child(2) { transition-delay: .04s; }
+  .mobile-nav[data-open="true"] a:nth-child(3) { transition-delay: .08s; }
+  .mobile-nav[data-open="true"] a:nth-child(4) { transition-delay: .12s; }
   .hero { min-height: calc(100svh - var(--header-h)); }
   .hero-content { padding-block: 48px 104px; }
   .hero-image { object-position: 63% center; }
