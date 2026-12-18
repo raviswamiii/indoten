@@ -404,6 +404,13 @@ h1 { font-size: clamp(48px, 7vw, 100px); line-height: .98; letter-spacing: -0.02
   .product-photo { aspect-ratio: 1; }
   .product-card > p { max-width: none; }
   .footer-opening { padding-bottom: 32px; }
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px 20px; padding: 36px 0; }
-  .footer-brand { grid-column: 1 / -1; }
+  /* Phone footer: stacked full-width blocks with thin dividers. */
+  .footer-grid { grid-template-columns: 1fr; gap: 0; padding: 0; }
+  .footer-grid > * { padding-block: 32px; }
+  .footer-grid > * + * { border-top: 1px solid var(--footer-border); }
+  .footer-grid h2 { margin: 0 0 18px; }
+  .footer-navigation { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+  .footer-navigation h2 { grid-column: 1 / -1; margin-bottom: 4px; }
+  .footer-location > a { white-space: nowrap; }
+  .footer-bottom { text-align: center; }
 }
