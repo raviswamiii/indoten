@@ -50,7 +50,35 @@ function Index() {
         <section id="why-indoten" className="why-section"><div className="section why-inner"><div><span className="eyebrow">THE INDOTEN DIFFERENCE</span><h2>More than a supplier.<br /><em>A partner in your growth.</em></h2><p>We combine international sourcing with local market understanding to help your business move forward.</p></div><div className="values"><article><Globe2 /><div><h3>International perspective</h3><p>A diverse range of ingredients from global markets, brought closer to your business.</p></div></article><article><Sprout /><div><h3>Experience that matters</h3><p>Management expertise across companies, with a strong understanding of customers and markets.</p></div></article><article><PackageCheck /><div><h3>Built on relationships</h3><p>Wholesale distribution grounded in established customer connections and a long-term outlook.</p></div></article></div></div></section>
         <section id="contact" className="section contact-section"><div><span className="eyebrow">LET’S GROW TOGETHER</span><h2>Your next chapter<br />starts with <em>good ingredients.</em></h2><p>Looking for a wholesale partner in Japan?<br />We look forward to connecting with your business.</p></div><div className="contact-card"><span className="eyebrow">FIND US IN TOKYO</span><h3>Indoten Co. Ltd.</h3><p className="address"><MapPin size={20} /><span>2-45-8 Akabane, Kita-ku<br />Tokyo, Japan</span></p><div className="director"><span>MANAGING DIRECTOR</span><strong>Swami Uma Shanker</strong></div><a href="https://www.google.com/maps/search/?api=1&query=Tokyo%2C+Kita-ku%2C+Akabane+2-45-8" target="_blank" rel="noreferrer" className="text-link">View location <ArrowUpRight size={17} /></a></div></section>
       </main>
-      <footer className="site-footer"><a className="brand" href="#top"><Sprout strokeWidth={1.4} /><span>INDOTEN<small>GLOBAL FLAVORS. LOCAL TRUST.</small></span></a><span>© 2026 Indoten Co. Ltd. All rights reserved.</span><a href="#top">Back to top ↑</a></footer>
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <div className="footer-opening">
+            <p>Global flavors.<br /><em>Local trust.</em></p>
+            <a className="footer-connect" href="#contact">Let’s grow together <ArrowUpRight size={22} aria-hidden="true" /></a>
+          </div>
+          <div className="footer-grid">
+            <div className="footer-brand">
+              <a className="brand" href="#top" aria-label="Indoten home"><Sprout strokeWidth={1.4} aria-hidden="true" /><span>INDOTEN<small>CO. LTD. · TOKYO, JAPAN</small></span></a>
+              <p>Bringing spices, herbs, and seasonings from international markets to wholesale customers across Japan.</p>
+              <span className="footer-origin"><Globe2 size={15} aria-hidden="true" /> Sourced globally. Rooted in Tokyo.</span>
+            </div>
+            <nav className="footer-navigation" aria-label="Footer navigation">
+              <h2>Explore Indoten</h2>
+              <a href="#about">Our story</a>
+              <a href="#products">Our products</a>
+              <a href="#why-indoten">Why Indoten</a>
+              <a href="#contact">Let’s connect</a>
+            </nav>
+            <div className="footer-location">
+              <h2>Find us in Tokyo</h2>
+              <address>2-45-8 Akabane, Kita-ku<br />Tokyo, Japan</address>
+              <a href="https://www.google.com/maps/search/?api=1&query=Tokyo%2C+Kita-ku%2C+Akabane+2-45-8" target="_blank" rel="noreferrer">View on Google Maps <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <p><span>Managing director</span>Swami Uma Shanker</p>
+            </div>
+          </div>
+          <div className="footer-bottom"><span>© 2026 Indoten Co. Ltd. All rights reserved.</span><span>International ingredients. Lasting relationships.</span><a href="#top">Back to top <ArrowRight size={16} aria-hidden="true" /></a></div>
+        </div>
+      </footer>
     </div>
   );
 }
