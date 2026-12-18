@@ -65,7 +65,7 @@ export const contactLink = { label: "Let’s connect", href: `#${sectionIds.cont
 export const seo = {
   // Your live website address, without a trailing slash, e.g. "https://www.example.com".
   // Needed for the canonical link, share previews and search-engine business details.
-  siteUrl: "",
+  siteUrl: "https://indoten.vercel.app",
   shareImage: "/og-image.jpg", // 1200x630 image in /public, shown when the link is shared
   themeColor: "#f8f5ed", // browser bar color on phones (matches the page background)
   // Fallback description for any page that doesn't set its own.
