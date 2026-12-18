@@ -21,6 +21,8 @@ export function Products() {
             <div className="product-photo">
               <img
                 src={item.image}
+                srcSet={item.imageSrcSet}
+                sizes="(max-width: 760px) 100vw, 400px"
                 alt={item.imageAlt}
                 width={720}
                 height={720}

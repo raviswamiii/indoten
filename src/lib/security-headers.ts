@@ -6,8 +6,8 @@ const contentSecurityPolicy = [
   "default-src 'self'",
   // 'unsafe-inline' is needed for the inline hydration scripts the framework writes into the page.
   "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
   "img-src 'self' data:",
   "connect-src 'self'",
   "object-src 'none'",

@@ -28,6 +28,7 @@ export function homeHead() {
       { title: seo.title },
       { name: "description", content: seo.description },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "en_US" },
       { property: "og:site_name", content: company.name },
       { property: "og:title", content: seo.shareTitle },
       { property: "og:description", content: seo.shareDescription },

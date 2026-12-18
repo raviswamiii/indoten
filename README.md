@@ -49,7 +49,7 @@ The company address is written once in `site.ts` and is used in the contact card
 
 Images live in `src/assets/` and are referenced from `site.ts`.
 
-- Use WebP files. The hero has two sizes, `hero-960.webp` for phones and `hero-1792.webp` for larger screens. Each product has its own photo.
+- Use WebP files. The hero has two sizes, `hero-960.webp` for phones and `hero-1792.webp` for larger screens. Each product photo has two sizes too: `product-<name>-480.webp` and the full `product-<name>.webp` (720px).
 - `public/og-image.jpg` (1200×630) is the preview image shown when the site link is shared on social media.
 
 ## Before going live
@@ -82,7 +82,7 @@ src/
 │   │                        robots.txt and sitemap.xml content
 │   └── security-headers.ts  Security headers added to every response
 ├── routes/
-│   ├── __root.tsx        Page shell: fonts, favicon, default meta tags
+│   ├── __root.tsx        Page shell: favicon, default meta tags
 │   ├── index.tsx         The home page: lists the sections in order
 │   ├── robots[.]txt.ts   Serves /robots.txt
 │   └── sitemap[.]xml.ts  Serves /sitemap.xml
@@ -95,7 +95,7 @@ public/                   Files served as-is: favicon, og-image.jpg
 
 - **SEO:** title, description, Open Graph and Twitter share tags, and schema.org Organization data (name, address, founding date, managing director) are generated from `site.ts` in `src/lib/seo.ts`. `/robots.txt` allows all search engines and points to `/sitemap.xml`. Both use the live domain from `siteUrl`, or the domain the site is served from until that is set.
 - **Security:** `src/server.ts` adds HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, Cross-Origin-Opener-Policy and, in production builds, a Content-Security-Policy. If you add a third-party script, font or image host (analytics, chat widget and so on), allow its address in `src/lib/security-headers.ts`, or the browser will block it.
-- **Performance:** WebP images in responsive sizes, the hero image loads first, product images load as you scroll, smooth scrolling loads after the page, and unused template styles are left out of the CSS.
+- **Performance:** fonts are self-hosted from `@fontsource` packages (Latin letters only, imported at the top of `styles.css`), so the page makes no requests to other servers. Images are WebP in responsive sizes, the hero image loads first, product images load as you scroll, and smooth scrolling loads after the page.
 
 ## Working with Lovable
 

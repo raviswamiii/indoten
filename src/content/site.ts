@@ -13,8 +13,11 @@ import { currency } from "./currency";
 import hero960 from "@/assets/hero-960.webp";
 import hero1792 from "@/assets/hero-1792.webp";
 import herbsImage from "@/assets/product-herbs.webp";
+import herbsImageSmall from "@/assets/product-herbs-480.webp";
 import seasoningsImage from "@/assets/product-seasonings.webp";
+import seasoningsImageSmall from "@/assets/product-seasonings-480.webp";
 import spicesImage from "@/assets/product-spices.webp";
+import spicesImageSmall from "@/assets/product-spices-480.webp";
 
 /* ---------- Company details (used across the whole site) ---------- */
 const location = {
@@ -64,6 +67,7 @@ export const seo = {
   // Needed for the canonical link, share previews and search-engine business details.
   siteUrl: "",
   shareImage: "/og-image.jpg", // 1200x630 image in /public, shown when the link is shared
+  themeColor: "#f8f5ed", // browser bar color on phones (matches the page background)
   // Fallback description for any page that doesn't set its own.
   siteDescription:
     "International spices, herbs, and seasonings. Wholesale distribution across Japan.",
@@ -120,6 +124,7 @@ export const products = {
       description:
         "Rich aromas. Vibrant colors. The essential ingredients that bring every dish to life.",
       image: spicesImage,
+      imageSrcSet: `${spicesImageSmall} 480w, ${spicesImage} 720w`,
       imageAlt: "Turmeric and paprika in a clay bowl with cinnamon sticks and star anise",
     },
     {
@@ -127,12 +132,14 @@ export const products = {
       description:
         "Naturally fragrant herbs, sourced from international markets for distinctive flavor.",
       image: herbsImage,
+      imageSrcSet: `${herbsImageSmall} 480w, ${herbsImage} 720w`,
       imageAlt: "Dried herbs and bay leaves in a stoneware bowl with fresh rosemary and oregano",
     },
     {
       name: "Seasonings",
       description: "A world of flavor in every blend, made for the diverse needs of your business.",
       image: seasoningsImage,
+      imageSrcSet: `${seasoningsImageSmall} 480w, ${seasoningsImage} 720w`,
       imageAlt: "Mixed peppercorns and chili flakes in a dark bowl with a wooden scoop",
     },
   ],
