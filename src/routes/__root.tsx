@@ -9,10 +9,11 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import type Lenis from "lenis";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { company, seo } from "@/content/site";
+import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 
 function NotFoundComponent() {
   return (
@@ -82,19 +83,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Indoten Co. Ltd." },
-      {
-        name: "description",
-        content:
-          "International spices, herbs, and seasonings. Wholesale distribution across Japan.",
-      },
-      { name: "author", content: "Indoten Co. Ltd." },
-      { property: "og:title", content: "Indoten Co. Ltd." },
-      {
-        property: "og:description",
-        content:
-          "International spices, herbs, and seasonings. Wholesale distribution across Japan.",
-      },
+      { title: company.name },
+      { name: "description", content: seo.siteDescription },
+      { name: "author", content: company.name },
+      { property: "og:title", content: company.name },
+      { property: "og:description", content: seo.siteDescription },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -128,26 +121,6 @@ function RootShell({ children }: { children: ReactNode }) {
       </body>
     </html>
   );
-}
-
-function useSmoothScroll() {
-  useEffect(() => {
-    // Respect users who ask for less motion: keep native scrolling for them.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let lenis: Lenis | undefined;
-    let cancelled = false;
-    import("lenis").then(({ default: LenisCtor }) => {
-      if (cancelled) return;
-      // anchors: in-page links (#about, #contact...) glide too; scroll-padding-top is honored.
-      lenis = new LenisCtor({ autoRaf: true, anchors: true });
-    });
-
-    return () => {
-      cancelled = true;
-      lenis?.destroy();
-    };
-  }, []);
 }
 
 function RootComponent() {
