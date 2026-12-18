@@ -169,7 +169,13 @@
   --font-body: 'DM Sans', sans-serif;
   --font-display: 'Cormorant Garamond', Georgia, serif;
 }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+/* Lenis smooth scrolling: it drives the scroll itself, so native smooth scroll must be off while it runs. */
+html.lenis, html.lenis body { height: auto; }
+html.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
 body { margin: 0; font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
 a { text-decoration: none; color: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }

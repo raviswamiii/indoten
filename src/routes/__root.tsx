@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import type Lenis from "lenis";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -82,13 +83,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Indoten Co. Ltd." },
-      { name: "description", content: "International spices, herbs, and seasonings. Wholesale distribution across Japan." },
+      {
+        name: "description",
+        content:
+          "International spices, herbs, and seasonings. Wholesale distribution across Japan.",
+      },
       { name: "author", content: "Indoten Co. Ltd." },
       { property: "og:title", content: "Indoten Co. Ltd." },
-      { property: "og:description", content: "International spices, herbs, and seasonings. Wholesale distribution across Japan." },
+      {
+        property: "og:description",
+        content:
+          "International spices, herbs, and seasonings. Wholesale distribution across Japan.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-
     ],
     links: [
       {
@@ -96,7 +104,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -119,8 +130,29 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function useSmoothScroll() {
+  useEffect(() => {
+    // Respect users who ask for less motion: keep native scrolling for them.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let lenis: Lenis | undefined;
+    let cancelled = false;
+    import("lenis").then(({ default: LenisCtor }) => {
+      if (cancelled) return;
+      // anchors: in-page links (#about, #contact...) glide too; scroll-padding-top is honored.
+      lenis = new LenisCtor({ autoRaf: true, anchors: true });
+    });
+
+    return () => {
+      cancelled = true;
+      lenis?.destroy();
+    };
+  }, []);
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useSmoothScroll();
 
   return (
     <QueryClientProvider client={queryClient}>
