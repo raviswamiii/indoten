@@ -31,3 +31,6 @@ dist-ssr
 *.sln
 *.sw?
 .playwright-mcp/
+
+# Local Claude Code hook logs
+.claude/agent-metrics.jsonl

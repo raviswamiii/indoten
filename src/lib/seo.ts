@@ -42,3 +42,22 @@ export function homeHead() {
     scripts: [{ type: "application/ld+json", children: JSON.stringify(organization) }],
   };
 }
+
+/** Site address for robots.txt and sitemap.xml: the live domain if set, else the domain serving the request. */
+const origin = (request: Request) => seo.siteUrl || new URL(request.url).origin;
+
+/** robots.txt: allow every crawler and point it to the sitemap. */
+export function robotsTxt(request: Request) {
+  return `User-agent: *\nAllow: /\n\nSitemap: ${origin(request)}/sitemap.xml\n`;
+}
+
+/** sitemap.xml: the site is a single page, so it lists only the home page. */
+export function sitemapXml(request: Request) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${origin(request)}/</loc>
+  </url>
+</urlset>
+`;
+}
