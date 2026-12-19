@@ -9,7 +9,6 @@
 import { Globe2, Leaf, PackageCheck, Sprout } from "lucide-react";
 
 import { brand, legalName } from "./brand";
-import { currency } from "./currency";
 import hero960 from "@/assets/hero-960.webp";
 import hero1792 from "@/assets/hero-1792.webp";
 import herbsImage from "@/assets/product-herbs.webp";
@@ -107,12 +106,6 @@ export const about = {
   ],
   link: { label: "Grow with us", href: `#${sectionIds.contact}` },
 };
-
-export const stats = [
-  { value: "2026", suffix: " / JANUARY", label: "The beginning of our journey" },
-  { value: "800K", suffix: `+ ${currency}`, label: "Sales in our first eight months" },
-  { value: "Japan", suffix: "-WIDE", label: "Focused on wholesale customers" },
-];
 
 /* ---------- Products ---------- */
 export const products = {

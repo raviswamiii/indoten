@@ -33,7 +33,6 @@ You don't need to touch any components to change what the site says. Everything 
 | File | What to edit there |
 | --- | --- |
 | `src/content/brand.ts` | Brand name (`Indoten`) and company type (`Co. Ltd.`). Updates the logo, page titles, headings and copyright everywhere. |
-| `src/content/currency.ts` | Currency shown next to money figures (`USD`). |
 | `src/content/site.ts` | All other text: company details, address, managing director, navigation, every section, footer, images, and search-engine settings. |
 
 Text formatting in titles and paragraphs in `site.ts`:
@@ -68,12 +67,11 @@ This turns on the canonical link, the full address in share previews, and the we
 src/
 ├── content/              All editable content (see above)
 │   ├── brand.ts
-│   ├── currency.ts
 │   └── site.ts
 ├── components/
 │   ├── layout/           Header, Footer
 │   ├── sections/         One file per page section: Hero, TrustStrip, About,
-│   │                     Stats, Products, WhyUs, Contact
+│   │                     Products, WhyUs, Contact
 │   └── common/           Small shared pieces: Brand (logo), RichText (text formatting)
 ├── hooks/
 │   └── useSmoothScroll.ts   Smooth scrolling (off for users who prefer reduced motion)

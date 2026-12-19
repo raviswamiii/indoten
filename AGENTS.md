@@ -32,6 +32,6 @@ use the editor.
 ## Project architecture
 - Keep Indoten as a single-page, frontend-only company site; section navigation uses page anchors and no data services.
 - Website images are committed as local files in `src/assets/` and imported in `src/content/site.ts`.
-- Brand name lives in `src/content/brand.ts`, currency in `src/content/currency.ts`; all other site text, company details, links and images live in `src/content/site.ts`. Components never hard-code content; they import it from there.
+- Brand name lives in `src/content/brand.ts`; all other site text, company details, links and images live in `src/content/site.ts`. Components never hard-code content; they import it from there.
 - Folder roles: `components/layout/` (Header, Footer), `components/sections/` (one file per page section), `components/common/` (small shared pieces), `hooks/`, `routes/index.tsx` (only composes sections and sets page meta).
 - In content strings, `\n` is a line break and `*text*` is highlighted text (rendered by `RichText`).

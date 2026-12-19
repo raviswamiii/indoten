@@ -6,7 +6,6 @@ import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Hero } from "@/components/sections/Hero";
 import { Products } from "@/components/sections/Products";
-import { Stats } from "@/components/sections/Stats";
 import { TrustStrip } from "@/components/sections/TrustStrip";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { homeHead } from "@/lib/seo";
@@ -24,7 +23,6 @@ function HomePage() {
         <Hero />
         <TrustStrip />
         <About />
-        <Stats />
         <Products />
         <WhyUs />
         <Contact />
