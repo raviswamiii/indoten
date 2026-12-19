@@ -6,7 +6,7 @@
  *   "\n"     starts a new line
  *   "*text*" highlights the words (gold italic)
  */
-import { Globe2, Leaf, PackageCheck, Sprout } from "lucide-react";
+import { Globe2, Leaf, PackageCheck, Ship, Sprout, Truck } from "lucide-react";
 
 import { brand, legalName } from "./brand";
 import hero960 from "@/assets/hero-960.webp";
@@ -105,6 +105,12 @@ export const about = {
     "Established in January 2026, our company is built on management experience across various companies. That foundation brings deep market understanding, effective marketing, and trusted customer relationships to everything we do.",
   ],
   link: { label: "Grow with us", href: `#${sectionIds.contact}` },
+  // How the business works, shown as three connected steps (the last one is highlighted).
+  steps: [
+    { icon: Globe2, title: "Sourced worldwide", text: "From trusted international markets" },
+    { icon: Ship, title: "Imported to Tokyo", text: "Handled by our team in Kita-ku" },
+    { icon: Truck, title: "Delivered across Japan", text: "Wholesale supply for businesses" },
+  ],
 };
 
 /* ---------- Products ---------- */

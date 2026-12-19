@@ -18,6 +18,18 @@ export function About() {
           {about.link.label} <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>
+
+      <ol className="about-steps">
+        {about.steps.map(({ icon: Icon, title, text }) => (
+          <li key={title}>
+            <span className="step-icon">
+              <Icon size={22} aria-hidden="true" />
+            </span>
+            <strong>{title}</strong>
+            <span>{text}</span>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
